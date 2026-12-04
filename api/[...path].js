@@ -2,7 +2,11 @@ import { Redis } from '@upstash/redis';
 import { put } from '@vercel/blob';
 import crypto from 'crypto';
 
-const redis = Redis.fromEnv();
+const redis = new Redis({
+  url: process.env.KV_REST_API_URL,
+  token: process.env.KV_REST_API_TOKEN,
+});
+
 const TOKEN = process.env.RAT_TOKEN;
 const DEVICE_TTL_MS = 2 * 60 * 1000;   // 2 phút không poll = offline
 const RESULT_TTL = 300;                 // giây
